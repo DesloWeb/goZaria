@@ -1,0 +1,84 @@
+
+lets create the list of items display page, let each item have the description and their
+prices, create two buttons one for reserving items and the other to order, once the 
+button for reserving items is clicked, it should open a new page which will fetch complete
+the image and item details from the database and display it, create input fields 
+to collect user details like, "phone number", "full name", "location", "number of plates to reserve".
+when user proceed to make a reservation, let them pay 50% of the item price using 
+card of bank transfer to account number.
+when user proceeds to reserve a plate, let there be a drop down notification to 
+inform the user that he or she will have to deposit 50% of the total money.
+use php pdo for the page and css to style it, make the design modern and responsive, also make 
+the page lightmode and darkmode compatible, there should be a slider button to toggle between 
+light and daekmode.
+
+if the user clicks the order button, it should open up a new page, fetch item image
+and other item details, generate input fields like "phone number", "full name", "location"
+when a user clicks pay & place order. data should be submitted to db 
+and (it should open up the opay app to directly pay up)
+
+------------------------------------------------------------
+
+add process_order.php (complete the order flow), 
+build an admin panel to view/confirm pending bank transfers, 
+integrate a real payment gateway use Paystack 
+convert this into a single-page app with AJAX for smoother UX
+-----------------------------------
+
+lets create a  simple page that display items, these items will have their description, 
+prices and two buttons, one to place an order and the other to make reservations, use php pdo 
+to create the page, use css to style it and make it responsive, let it be light and dark mode
+ activated, create a vsible sidebar at the leftside of the page for easier navigation, create 
+a menu button to toggle sidebar view in smaller screens 
+--------------------------------------------------------------
+integrate payment success in the same payment page, include optional paystack card payment and 
+mobile bank transfer to opay bank or moniepoint, once the payment is successful, let there be a 
+pop up box showing payment successful.
+------------------------------------------
+remove deposit_amount from reservation table, add image_url in the table
+get name, image_url and place_name from items table
+----------------------------------------------------
+fro send me page, photo or errand person, with a little introduction below the photo, overlaying 
+the photo from the bttom with opacitythen sender details form will appear below, sender fullname, 
+sender phone number, sender email and sender location.
+-----------------------------------------------------
+okay, let me explain to you chatgpt how the site works, first of all no user registration, users 
+just make requests like to order food, request for a ride, send errands and make reservation, although 
+the user fills a form on first-time request, and user details like name, phone number and address are 
+collected and stored in the user table in the database, whenever the user makes put in his or her phone 
+number to make another request, the user details are fetched from the users table and  auto fill the form, 
+using the provided phone number to check the user table, now the admin section has the login basically all 
+the CRUD function, according to this information suggest the best less complex security features to implement. 
+--------------------------------------------------------
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+<div class="sidebar hidden" id="sidebar">
+    <h3>Menu</h3>
+    <p>Home</p>
+    <p>Deliveries</p>
+    <p>Settings</p>
+</div>
+-------------------------------------------------------
+
+./* sidebar.hidden {
+        transform: translateX(-250px);
+    } */
+
+    .sidebar h3 {
+        margin-top: 0;
+        font-size: 1.3em;
+    }
+
+    /* Sidebar toggle button for small screens */
+    .sidebar-toggle {
+        display: none;
+        position: fixed;
+        left: 15px;
+        top: 15px;
+        padding: 10px 12px;
+        background: var(--accent);
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 999;
+    }

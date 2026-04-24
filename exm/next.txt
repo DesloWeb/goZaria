@@ -1,0 +1,193 @@
+in the items table, should include restaurant name, restaurant location, and item category
+then in orders, all user input details should be collected in the order table and 
+user details should be submitted to a users table to auto fetch and fill in the form for all 
+future purchases.
+
+input your details so we can get you a ride that is nearest to you.
+
+i want if a new user make a first time order or reservation, the user data should be inserted 
+into the users table, then other future orders or reservation made by that user, let the user 
+data be fetched from the users table and updated in the order or reservation logic
+
+create a sepreate code to store sender details in the users table
+then code to submit the details to the send_me table, here is the ajax api and the sql table codes
+
+seed the partner_profile table with these data from the profile cards
+create a rider_profile table and an ride_order table using the send_me 
+and partner_profile tables as references
+seed the rider_profile with with these data from the profile cards
+
+hi chatgpt, now lets create the admin section of the project, first let's set up the admin 
+registration page, and the login page use php pdo using the appropriate information required and 
+make it secure, create the table for admin.
+secondly create the admin dashboard, make it responsive, modern and professional, the dashboard should 
+links to other pages to perform CRUD operations on tables.
+here are the tables sql below 
+try {
+    // ✅ Create 'items' table
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS items (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            description TEXT,
+            price DECIMAL(10,2) NOT NULL,
+            image_url VARCHAR(255) NOT NULL,
+            place_name VARCHAR(255) NOT NULL,
+            location VARCHAR(255) NOT NULL,
+            category VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+    // ✅ Create 'reservations' table
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS reservations (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            item_id INT NOT NULL,
+            order_type VARCHAR(255) NOT NULL,
+            order_place TEXT,
+            full_name VARCHAR(100) NOT NULL,
+            phone VARCHAR(20) NOT NULL,
+            location VARCHAR(255) NOT NULL,
+            plates INT NOT NULL,
+            total_price DECIMAL(10,2) NOT NULL,
+            deposit_amount DECIMAL(10,2) NOT NULL,
+            status VARCHAR(20) DEFAULT 'Pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+    // ✅ Create 'orders' table
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS orders (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            item_id INT NOT NULL,
+            order_type VARCHAR(100) NOT NULL,
+            order_place TEXT,
+            full_name VARCHAR(100) NOT NULL,
+            phone VARCHAR(20) NOT NULL,
+            drop_location TEXT NOT NULL,
+            quantity INT NOT NULL,
+            total_price DECIMAL(10,2) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+    // ✅ Create 'users' table
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS users (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            full_name VARCHAR(100) NOT NULL,
+            phone_number VARCHAR(20) NOT NULL,
+            location VARCHAR(150) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+    $pdo->exec("
+            CREATE TABLE IF NOT EXISTS contact_us (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            full_name VARCHAR(100) NOT NULL,
+            phone VARCHAR(100) NOT NULL,
+            email VARCHAR(150) NOT NULL,
+            message TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS reports (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            full_name VARCHAR(100) NOT NULL,
+            phone VARCHAR(100) NOT NULL,
+            email VARCHAR(150),
+            issue_type VARCHAR(100) NOT NULL,
+            message TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+      $pdo->exec("
+            CREATE TABLE IF NOT EXISTS send_me (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            sender_name VARCHAR(120) NOT NULL,
+            sender_phone VARCHAR(20) NOT NULL,
+            sender_address VARCHAR(255) NOT NULL,
+            errand_message TEXT,
+            partner_name VARCHAR(120) NOT NULL,
+            partner_phone VARCHAR(120) NOT NULL,
+            partner_location VARCHAR(150) NOT NULL,
+            partner_description TEXT,
+            partner_photo VARCHAR(255) NOT NULL,
+            status ENUM('pending','accepted','completed','cancelled') DEFAULT 'pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+      $pdo->exec("
+            CREATE TABLE IF NOT EXISTS rider_profile (
+            rider_name VARCHAR(120) NOT NULL,
+            rider_phone VARCHAR(120) NOT NULL,
+            rider_email VARCHAR(120) NOT NULL,
+            rider_age VARCHAR(120) NOT NULL,
+            rider_location VARCHAR(150) NOT NULL,
+            rider_description TEXT,
+            rider_photo VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+      $pdo->exec("
+            CREATE TABLE IF NOT EXISTS ride_order (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            requester_name VARCHAR(120) NOT NULL,
+            requester_phone VARCHAR(20) NOT NULL,
+            requester_address VARCHAR(255) NOT NULL,
+            rider_name VARCHAR(120) NOT NULL,
+            rider_phone VARCHAR(120) NOT NULL,
+            rider_location VARCHAR(150) NOT NULL,
+            rider_vehicle VARCHAR(150),
+            rider_description TEXT,
+            rider_photo VARCHAR(255) NOT NULL,
+            status ENUM('pending','accepted','completed','cancelled') DEFAULT 'pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+
+      $pdo->exec("
+            CREATE TABLE IF NOT EXISTS partner_profile (
+            partner_name VARCHAR(120) NOT NULL,
+            partner_phone VARCHAR(120) NOT NULL,
+            partner_email VARCHAR(120) NOT NULL,
+            partner_age VARCHAR(120) NOT NULL,
+            partner_location VARCHAR(150) NOT NULL,
+            partner_description TEXT,
+            partner_photo VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        ");
+----------------------------------------------------------------------
+now let us create the manage orders functionality in the dashboard, create a table that 
+shows that last 10 orders and let there be a button to accept and reject orders, 
+feel free to add any other necessary operations you think should be added
+----------------------------------------------------------------------------------
+lets create a complete items page that contains the complete CRUD functionality, include 
+the api and everything in a single page, make it compatible with the admin dashboard 
+design pattern, here is the items table sql
+-----------------------------------------------------------------------------------
+lets create a complete users page that contains the complete user details, display users in tabular form and when a user row us clicked, let a window slide open revealing all the users activity, include 
+the api and everything in a single page, make it compatible with the admin dashboard 
+design pattern, here is the users table sql
+---------------------------------------------------------------------------------------
+check rider order, not sebmitting request to db, then put the favicon then lastly make it installable 
+-----------------------------------------------------------------------------------------
+next, get your CAC business name -> myZaria.com
+get your opay direct payment link
+get domain name and hosting
+--------------------------------------------------
+<input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">
+
+next -> admin_reports.php csrf error not deleting
+	admin_contactus.php same error

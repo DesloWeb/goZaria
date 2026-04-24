@@ -1,0 +1,42 @@
+{
+  "name": "myZaria",
+  "short_name": "myZaria",
+  "description": "Food delivery, rider booking, and errand services in Zaria",
+  "start_url": "/index.php",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "/assets/logo/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/logo/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order Food",
+      "url": "/users/gz-orders.php",
+      "description": "Place a food order"
+    },
+    {
+      "name": "Book a Rider",
+      "url": "/users/gz-rider.php",
+      "description": "Book a delivery rider"
+    },
+    {
+      "name": "Send Me",
+      "url": "/users/gz-sender.php",
+      "description": "Request an errand"
+    }
+  ]
+}

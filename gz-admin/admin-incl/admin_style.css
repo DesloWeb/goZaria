@@ -1,0 +1,364 @@
+<style>
+    :root{
+      --bg:#0f1724;
+      --panel:#0b1220;
+      --accent:#0b74de;
+      --muted:#94a3b8;
+      --card:#0b1220;
+      --light:#e6eefb;
+    }
+    *{box-sizing:border-box}
+    body{
+        margin:0;
+        font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto; 
+        background:linear-gradient(180deg,#f6f8fb,#eef2f7);
+        color:#102a43;
+    }
+    .wrap{
+        display:flex;
+        min-height:100vh;
+    }
+    .sidebar{
+      width:260px;
+      background:#0b1530;
+      color:#fff;
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      position:sticky;
+      top:0;
+      height:100vh;
+    }
+    .brand{
+        font-weight:800;
+        font-size:18px;
+        margin-bottom:6px;
+    }
+    .nav a{
+        display:block;
+        color:#cfe8ff;
+        padding: 7px 10px;
+        border-radius:8px;
+        text-decoration:none;
+        margin-bottom:6px;
+    }
+    .nav a:hover{
+        background:rgba(255,255,255,0.04);
+    }
+    .main{
+        flex:1;
+        padding:22px;
+    }
+    .top{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:18px;
+        gap:12px;
+    }
+    .cards{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:14px;
+        margin-bottom:18px;
+    }
+    .card{
+        background:#fff;
+        border-radius:10px;
+        padding:16px;
+        box-shadow:0 6px 20px rgba(11,18,30,0.06);
+    }
+    .quick-links{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+        gap:12px;
+    }
+    .ql{background:#0b74de;
+        color:#fff;
+        padding:14px;
+        border-radius:10px;
+        text-decoration:none;
+        display:flex;
+        flex-direction:column;
+    }
+    .logout{background:transparent;
+        border:1px solid rgba(255,255,255,0.08);
+        padding:8px;
+        border-radius:8px;
+        color:#cfe8ff;
+        text-decoration:none;
+        margin-top: -20px;
+    }
+    @media (max-width:900px){
+      .wrap{
+        flex-direction:column;
+    }
+      .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+        display:flex;
+        flex-direction:row;
+        overflow:auto;
+        padding:10px;
+    }
+      .sidebar .brand{
+        display:none;
+    }
+      .nav{
+        display:flex;
+        gap:8px;
+    }
+      .nav a{
+        white-space:nowrap;
+    }
+      .main{
+        padding:12px;
+    }
+    }
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:12px;
+    }
+    .stat-box{
+      background:#f5f8ff;
+      padding:12px;
+      border-radius:8px;
+      text-align:center;
+      box-shadow:0 2px 6px rgba(0,0,0,0.05);
+    }
+    .stat-box strong{font-size:20px;color:#0b74de}
+    .stat-box small{color:#556;font-size:13px}
+
+    /* QUICK LINKS → buttons style */
+    .quick-links {
+        display: grid;
+        gap: 15px;
+    }
+
+    .quick-links .ql {
+        display: flex;
+        flex-direction: column;
+        padding: 15px 18px;
+        background: #1a1a1a;
+        border-radius: 12px;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .quick-links .ql:hover {
+        background: #333;
+    }
+
+    /* SLIDE FORM */
+    .slide-form {
+        display: none;
+        background: #ffffff10;
+        padding: 20px;
+        width: 80%;
+        padding: 15px;
+        box-sizing: border-box;
+        margin: 10px auto;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        animation: slideDown 0.4s ease forwards;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-form input,
+    .slide-form textarea,
+    .slide-form select {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #444;
+        background: #363636ff;
+        color: #fff;
+    }
+
+    .submit-btn {
+        width: 70%;
+        padding: 12px;
+        background: #007bff;
+        border: none;
+        border-radius: 8px;
+        color: #fff;
+        cursor: pointer;
+        display: block;
+        margin: 10px auto;
+    }
+
+    .submit-btn:hover {
+        background: #0056b3;
+    }
+
+    /* RECENT ITEMS TABLE */
+    #recentItemsWindow{
+      display: none;
+    }
+    .recent-items {
+        margin-top: 25px;
+        padding: 15px;
+        border-radius: 12px;
+        background: #ffffff12;
+        backdrop-filter: blur(5px);
+        animation: slideDown 0.4s ease forwards;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .items-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .items-table th,
+    .items-table td {
+        padding: 12px 10px;
+        text-align: left;
+    }
+
+    .items-table img {
+        width: 60px;
+        height: 60px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .items-table tr:nth-child(even) {
+        background: darkgray;
+    }
+
+    .hidden { display: none; }
+
+    /* SLIDING PANEL (ANIMATED) */
+    #reservationWindow {
+        overflow: hidden;
+        background: #ffffff10;
+        margin: 10px auto 20px auto;
+        width: 100%;
+        border-radius: 12px;
+        opacity: 0;
+        max-height: 0;
+        transition: max-height 0.5s ease, opacity 0.4s ease;
+    }
+    #reservationWindow.open {
+        opacity: 1;
+        height: auto;
+    }
+
+    #ordersWindow {
+        overflow: hidden;
+        background: #ffffff10;
+        margin: 10px auto 20px auto;
+        width: 100%;
+        border-radius: 12px;
+        opacity: 0;
+        max-height: 0;
+        transition: max-height 0.5s ease, opacity 0.4s ease;
+    }
+    #ordersWindow.open {
+        opacity: 1;
+    }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .order-btn {
+        padding: 6px 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        color: #fff;
+    }
+    .btn-accept{ background:#0b9e14; }
+    .btn-reject{ background:#d32626; }
+
+    #usersWindow {
+        overflow: hidden;
+        background: #ffffff10;
+        margin: 10px auto 20px auto;
+        width: 100%;
+        border-radius: 12px;
+        opacity: 0;
+        max-height: 0;
+        transition: max-height 0.5s ease, opacity 0.4s ease;
+    }
+    #usersWindow.open {
+        opacity: 1;
+    }
+
+    .users-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    .users-table th,
+    .users-table td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+        cursor: pointer;
+        text-align: center;
+    }
+    .users-table tr:hover {
+        background: rgba(255,255,255,0.1);
+    }
+
+    /* Nested activity table */
+    .activity-panel {
+        overflow: hidden;
+        background: #00000015;
+        border-radius: 10px;
+        margin-top: 8px;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    .activity-panel.open {
+        opacity: 1;
+        height: auto;
+    }
+
+    .activity-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+        height: auto;
+    }
+
+    .activity-table th,
+    .activity-table td {
+        padding: 8px;
+        border-bottom: 1px solid #bbb;
+        font-size: 13px;
+        text-align: center;
+        box-sizing: border-box;
+        height: auto;
+    }
+</style>

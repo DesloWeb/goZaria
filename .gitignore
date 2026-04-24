@@ -1,0 +1,12 @@
+# Claude Code
+.claude/
+
+# Environment files — never commit these
+.env
+ai-admin/ai/.env
+
+# Uploaded user content
+assets/items/
+
+# Composer
+vendor/
